@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Qaisar — Flutter Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.13);
+    --purple: #7c5cfc;
+    --purple-light: #a78bfa;
+    --purple-dim: rgba(124,92,252,0.15);
+    --text: #f0eeff;
+    --muted: #888899;
+    --tag-bg: rgba(124,92,252,0.12);
+    --tag-text: #c4b5fd;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
+  .nav-logo span { color: var(--purple); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    padding: 7px 18px; border-radius: 8px;
+    background: var(--purple); color: #fff;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* SECTIONS */
+  section { padding: 7rem 2.5rem 5rem; max-width: 900px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 100px; padding-bottom: 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--purple-light); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  h1 .accent { color: var(--purple-light); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.8; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 12px 28px; border-radius: 10px;
+    background: var(--purple); color: #fff; font-size: 15px; font-weight: 500;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    padding: 12px 28px; border-radius: 10px;
+    border: 1px solid var(--border2); color: var(--muted); font-size: 15px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--purple); color: var(--purple-light); }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 0.5px solid var(--border2);
+    border-radius: 100px; padding: 6px 14px; font-size: 13px; color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+
+  /* SECTION HEADING */
+  .section-label {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--purple-light); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 700; color: var(--text); margin-bottom: 3rem; line-height: 1.2;
+  }
+
+  /* PROJECTS */
+  .project-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--purple); opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--purple-dim); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .project-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; }
+  .project-subtitle { font-size: 13px; color: var(--muted); }
+  .project-desc { font-size: 14.5px; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.75; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; padding: 4px 12px; border-radius: 100px;
+    background: var(--tag-bg); color: var(--tag-text);
+    border: 0.5px solid rgba(124,92,252,0.25);
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--purple-light);
+    margin-top: 1.25rem; font-weight: 500;
+    transition: gap 0.15s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-cat { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.75rem; font-weight: 500; }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12.5px; padding: 3px 10px; border-radius: 6px;
+    background: var(--surface2); color: var(--muted);
+    border: 0.5px solid var(--border);
+  }
+
+  /* ABOUT */
+  #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .about-text { font-size: 15px; color: var(--muted); line-height: 1.85; }
+  .about-text p + p { margin-top: 1rem; }
+  .info-list { display: flex; flex-direction: column; gap: 12px; }
+  .info-row { display: flex; gap: 12px; align-items: flex-start; }
+  .info-label { font-size: 12px; color: var(--purple-light); text-transform: uppercase; letter-spacing: 0.08em; min-width: 70px; padding-top: 2px; font-weight: 500; }
+  .info-val { font-size: 14px; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  #contact h2 { margin-bottom: 1rem; }
+  .contact-sub { color: var(--muted); font-size: 15px; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 10px;
+    border: 0.5px solid var(--border2); color: var(--muted);
+    font-size: 14px; font-weight: 500; transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--purple); color: var(--purple-light); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 13px; color: var(--muted);
+    border-top: 0.5px solid var(--border);
+  }
+  footer span { color: var(--purple-light); }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 0.5px solid var(--border); max-width: 900px; margin: 0 auto; }
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.25rem 3rem; }
+    #about .about-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Q<span>.</span>dev</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:your@email.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Open to freelance & internship opportunities
+  </div>
+  <p class="hero-eyebrow">Flutter Developer · Pakistan</p>
+  <h1>
+    Muhammad<br>
+    <span class="accent">Qaisar.</span>
+  </h1>
+  <p class="hero-sub">
+    I build polished, production-ready mobile apps with Flutter. Currently in my 7th semester of BSCS, turning real-world problems into clean, user-friendly experiences.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2>Projects I've built</h2>
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">Zem Attendance App</div>
+          <div class="project-subtitle">Employee Attendance Management · Flutter</div>
+        </div>
+        <div class="project-icon">📋</div>
+      </div>
+      <p class="project-desc">
+        A complete mobile attendance solution with real-time GPS tracking, front & back camera photo capture, NTP-synced timestamps, and a full check-in/check-out flow. Features a custom Settings screen, Dashboard with attendance analytics, and live camera overlay.
+      </p>
+      <div class="tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+        <span class="tag">GPS & NTP</span>
+        <span class="tag">Camera</span>
+        <span class="tag">Provider</span>
+        <span class="tag">REST API</span>
+      </div>
+      <a href="#" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">Gobars — Hair Salon Booking</div>
+          <div class="project-subtitle">Booking App · Flutter</div>
+        </div>
+        <div class="project-icon">✂️</div>
+      </div>
+      <p class="project-desc">
+        A feature-rich barber booking app with animated onboarding, barber discovery, multi-tab barber profiles, appointment scheduling, and a review system with interactive star ratings. Built with Provider state management across a multi-step booking flow.
+      </p>
+      <div class="tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+        <span class="tag">Provider</span>
+        <span class="tag">TabBar</span>
+        <span class="tag">Animations</span>
+        <span class="tag">UI/UX</span>
+      </div>
+      <a href="#" class="project-link">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section id="skills">
+  <p class="section-label">Expertise</p>
+  <h2>Skills & tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Mobile</div>
+      <div class="skill-items">
+        <span class="skill-pill">Flutter</span>
+        <span class="skill-pill">Dart</span>
+        <span class="skill-pill">Provider</span>
+        <span class="skill-pill">GetX</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Backend & APIs</div>
+      <div class="skill-items">
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">Firebase</span>
+        <span class="skill-pill">NTP</span>
+        <span class="skill-pill">GPS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">UI/UX</div>
+      <div class="skill-items">
+        <span class="skill-pill">Material Design</span>
+        <span class="skill-pill">Custom Widgets</span>
+        <span class="skill-pill">Animations</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools</div>
+      <div class="skill-items">
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">GitHub</span>
+        <span class="skill-pill">VS Code</span>
+        <span class="skill-pill">Android Studio</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">CS Fundamentals</div>
+      <div class="skill-items">
+        <span class="skill-pill">Data Structures</span>
+        <span class="skill-pill">Algorithms</span>
+        <span class="skill-pill">AI (Minimax)</span>
+        <span class="skill-pill">OOP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Other</div>
+      <div class="skill-items">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">MS Access</span>
+        <span class="skill-pill">SQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section id="about">
+  <p class="section-label">About</p>
+  <h2>A bit about me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a 7th semester BSCS student from Pakistan with a strong focus on Flutter mobile development. I enjoy turning real problems into clean, working apps — from attendance systems to booking platforms.</p>
+      <p>I care about code quality, smooth UX, and getting the small details right. Currently looking for freelance projects and internship opportunities where I can grow and contribute.</p>
+    </div>
+    <div class="info-list">
+      <div class="info-row">
+        <span class="info-label">Name</span>
+        <span class="info-val">Muhammad Qaisar</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Degree</span>
+        <span class="info-val">BSCS — 7th Semester</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Location</span>
+        <span class="info-val">Pakistan 🇵🇰</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Focus</span>
+        <span class="info-val">Flutter / Mobile Dev</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="info-val">Open to opportunities</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email</span>
+        <span class="info-val">your@email.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Let's work together</h2>
+  <p class="contact-sub">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="mailto:your@email.com" class="contact-link">📧 Email Me</a>
+    <a href="https://github.com/yourusername" class="contact-link" target="_blank">🐙 GitHub</a>
+    <a href="https://linkedin.com/in/yourusername" class="contact-link" target="_blank">💼 LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <p>Built by <span>Muhammad Qaisar</span> · 2025</p>
+</footer>
+
+</body>
+</html>
